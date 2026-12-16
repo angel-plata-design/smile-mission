@@ -18,3 +18,67 @@
 .reef-story strong{color:var(--navy)}
 @media(max-width:960px){.hero h1{font-size:clamp(2.65rem,5.3vw,4rem)}}
 @media(max-width:730px){.hero h1{font-size:clamp(2.65rem,9.4vw,4.25rem);max-width:100%}.reef-story{padding:20px 18px;font-size:.95rem}.hero-copy{padding-top:36px}}
+
+/* Arrecife interactivo: arte original y puntos de descubrimiento */
+.reef{background:linear-gradient(180deg,#d9f9fc 0%,#eafaff 76%,#f7fdff 100%)}
+.reef .reef-intro{max-width:850px;margin-bottom:30px;color:var(--ink)}
+.reef .reef-intro p:not(.eyebrow){max-width:760px}
+.reef-explorer{max-width:1060px;margin:0 auto;background:#fff;border:1px solid #bde7ee;border-radius:30px;overflow:hidden;box-shadow:0 15px 42px #0b5b7822}
+.reef-map-bar{padding:18px 26px;background:#fff;display:flex;align-items:center;color:var(--navy)}
+.reef-map-bar p{margin:0;font-size:.93rem}
+.reef-map-bar strong{font-weight:700;margin-right:9px}
+.reef-map-bar span{color:#536e80}
+.reef-map{position:relative;isolation:isolate;background:#59bfdf;overflow:hidden}
+.reef-scene{display:block;width:100%;height:auto;aspect-ratio:2200/1057}
+.reef-hotspot{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 15px;min-height:44px;border:2px solid #fff;border-radius:999px;background:#fff;color:var(--deep);box-shadow:0 4px 18px #06365d5c;font-size:14px;font-weight:700;line-height:1.1;cursor:pointer;white-space:nowrap;transform:translate(-50%,-50%);transition:background .2s,box-shadow .2s,scale .2s}
+.reef-hotspot:hover,.reef-hotspot[aria-pressed=true]{background:#0c4e7c;color:#fff;box-shadow:0 0 0 4px #ffffff82,0 4px 18px #073d6d55}
+.reef-hotspot:hover{scale:1.035}
+.hotspot-dot{width:10px;height:10px;flex-shrink:0;border-radius:50%;background:#0eb7ca;box-shadow:0 0 0 3px #d9f6f9}
+.hotspot-bacterius .hotspot-dot{background:#8a5bb9;box-shadow:0 0 0 3px #e8dcf5}
+.hotspot-mission .hotspot-dot{background:#ff9a88;box-shadow:0 0 0 3px #ffe4da}
+.hotspot-tibu{left:53%;top:78%}
+.hotspot-bacterius{left:22%;top:60%}
+.hotspot-mission{left:88%;top:40%}
+.reef-discovery{background:#fff;min-height:270px}
+.reef-panel{display:grid;grid-template-columns:minmax(180px,32%) 1fr;align-items:center;gap:36px;padding:32px 40px}
+.reef-panel[hidden]{display:none}
+.reef-panel-copy{min-width:0}
+.reef-panel h3{font-size:clamp(2rem,3.3vw,3rem);margin-bottom:10px}
+.reef-panel-copy p:not(.eyebrow){margin:12px 0 18px;max-width:590px}
+.reef-character-art{border-radius:24px;display:flex;align-items:center;justify-content:center;min-height:185px;background:#e1f8fe;padding:13px}
+.reef-character-art img{width:100%;max-width:235px;height:174px;object-fit:contain}
+.bacterius-art{background:#eee3f9}
+#reef-panel-bacterius h3{color:#7143a1}
+.reef-next{color:var(--navy);background:#e7f7fa;font-weight:700;font-size:.9rem;border:0;border-radius:999px;padding:11px 17px;cursor:pointer;text-align:left}
+.reef-next:hover{background:#d2f1f5}
+.reef-mission{grid-template-columns:1.1fr .9fr;gap:35px}
+.reef-mission-actions{display:grid;gap:12px}
+.mission-task{display:flex;align-items:center;gap:12px;text-align:left;min-height:55px;background:#f1fbfc;border:1px solid #c1e5ea;color:var(--deep);border-radius:15px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.mission-check{width:27px;height:27px;display:grid;place-items:center;flex-shrink:0;color:transparent;border:2px solid #87cad2;border-radius:50%;background:#fff}
+.mission-task[aria-pressed=true]{background:#dff7f5;border-color:#30ab99}
+.mission-task[aria-pressed=true] .mission-check{background:#0e947e;border-color:#0e947e;color:white}
+.reef-progress{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:.85rem;font-weight:700}
+.reef-progress progress{width:min(100%,290px);height:12px;accent-color:var(--aqua);appearance:none;border:0;border-radius:99px;background:#d9f0f2;overflow:hidden}
+.reef-progress progress::-webkit-progress-bar{background:#d9f0f2;border-radius:99px}
+.reef-progress progress::-webkit-progress-value{background:var(--aqua);border-radius:99px;transition:width .25s}
+.reef-progress progress::-moz-progress-bar{background:var(--aqua);border-radius:99px}
+.reef-result{font-weight:700;color:#087b79;min-height:1.6em}
+.reef-cta{margin:25px auto 0;text-align:center;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.reef-cta p{margin:0;font-size:.95rem;color:var(--navy)}
+@media(max-width:730px){
+ .reef-explorer{border-radius:20px}
+ .reef-map-bar{padding:13px 15px}
+ .reef-map-bar p{font-size:.82rem}
+ .reef-map-bar span{display:block;line-height:1.4}
+ .reef-hotspot{font-size:10px;padding:8px 9px;gap:5px;min-height:38px}
+ .hotspot-dot{width:7px;height:7px;box-shadow:none}
+ .hotspot-tibu{left:53%;top:77%}.hotspot-bacterius{left:22%;top:58%}.hotspot-mission{left:83%;top:34%}
+ .reef-panel,.reef-mission{grid-template-columns:1fr;gap:15px;padding:20px}
+ .reef-character-art{min-height:120px;padding:7px}
+ .reef-character-art img{height:140px;max-width:180px}
+ .reef-panel h3{font-size:2.05rem}
+ .reef-panel-copy p:not(.eyebrow){font-size:.93rem;margin-bottom:15px}
+ .reef-discovery{min-height:0}
+ .reef-cta{gap:12px;margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){.reef-hotspot,.reef-progress progress::-webkit-progress-value{transition:none}.reef-hotspot:hover{scale:1}}

@@ -57,7 +57,43 @@
 <li><a class="wa" data-service="frenilectomía" href="https://wa.me/526699323499?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20frenilectom%C3%ADa%20en%20Smile%20Mission.%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%20y%20ayudar%20a%20agendar%20una%20cita%3F">Frenilectomía <span>Consultar</span></a></li>
 <li><a class="wa" data-service="ortodoncia para adolescentes" href="https://wa.me/526699323499?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20ortodoncia%20para%20adolescentes%20en%20Smile%20Mission.%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%20y%20ayudar%20a%20agendar%20una%20cita%3F">Ortodoncia para adolescentes <span>Consultar</span></a></li></ul></div></article>
 </div></div></section>
-<section id="arrecife" class="reef section"><div class="wrap reef-wrap"><div class="section-intro"><p class="eyebrow">Conoce nuestro mundo</p><h2>El Arrecife de las Sonrisas</h2><div class="reef-story"><p>En las profundidades del mar de Mazatlán existe un lugar secreto que brilla gracias a las sonrisas de los niños. Cuando sus corales comenzaron a perder el brillo, TIBU, un tiburón alegre y bonachón, descubrió que cada vez que un niño aprendía a cuidar sus dientes y ganaba confianza al visitar al dentista, una nueva luz aparecía en el arrecife.</p><p>Desde entonces, TIBU invita a los niños a convertirse en <strong>Guardianes de las Sonrisas</strong>. Su misión: cepillarse los dientes, cuidar su alimentación, visitar al dentista y proteger su sonrisa.</p></div></div><div class="characters"><article><img src="assets/tibu.webp" alt="TIBU, tiburón azul sonriente de Smile Mission" loading="lazy"><div><h3>TIBU</h3><p>El alegre guardián del arrecife. Conoce todos los rincones del océano e invita a los niños a cuidar su sonrisa.</p></div></article><article><img src="assets/bacterius.webp" alt="BACTERIUS, pez abisal morado con una luz amarilla" loading="lazy"><div><h3>BACTERIUS</h3><p>El travieso habitante del arrecife que nos recuerda la importancia del cuidado dental.</p></div></article></div></div></section>
+<section id="arrecife" class="reef section" aria-labelledby="reef-title">
+  <div class="wrap reef-wrap">
+    <div class="section-intro reef-intro">
+      <p class="eyebrow">Conoce nuestro mundo</p>
+      <h2 id="reef-title">El Arrecife de las Sonrisas</h2>
+      <p>En las profundidades del mar de Mazatlán existe un lugar secreto que brilla gracias a las sonrisas de los niños. Cuando sus corales comenzaron a perder su brillo, TIBU descubrió que cada nuevo hábito de cuidado dental encendía una luz y devolvía la alegría al arrecife.</p>
+    </div>
+    <div class="reef-explorer" id="reef-explorer">
+      <div class="reef-map-bar"><p><strong>Explora el arrecife</strong><span> Toca a los personajes o descubre tu misión.</span></p></div>
+      <div class="reef-map">
+        <img class="reef-scene" src="assets/arrecife-oficial.webp" width="2200" height="1057" alt="Ilustración original del arrecife: TIBU nada entre corales de colores junto a BACTERIUS y otros habitantes del mar." loading="lazy">
+        <button class="reef-hotspot hotspot-tibu" type="button" data-reef-point="tibu" aria-controls="reef-panel-tibu" aria-pressed="true"><span class="hotspot-dot" aria-hidden="true"></span>TIBU</button>
+        <button class="reef-hotspot hotspot-bacterius" type="button" data-reef-point="bacterius" aria-controls="reef-panel-bacterius" aria-pressed="false"><span class="hotspot-dot" aria-hidden="true"></span>BACTERIUS</button>
+        <button class="reef-hotspot hotspot-mission" type="button" data-reef-point="mission" aria-controls="reef-panel-mission" aria-pressed="false"><span class="hotspot-dot" aria-hidden="true"></span>Tu misión</button>
+      </div>
+      <div class="reef-discovery" aria-live="polite">
+        <article class="reef-panel reef-character" id="reef-panel-tibu" data-reef-panel="tibu" aria-labelledby="tibu-title">
+          <div class="reef-character-art tibu-art"><img src="assets/tibu.webp" alt="TIBU, tiburón azul sonriente" loading="lazy"></div>
+          <div class="reef-panel-copy"><p class="eyebrow">El guardián del arrecife</p><h3 id="tibu-title">¡Hola, soy TIBU!</h3><p>Soy un tiburón alegre y bonachón. Recorro el océano cuidando los colores del arrecife. ¡Quiero que te conviertas en un Guardián de las Sonrisas y me ayudes a mantenerlo lleno de luz!</p><button type="button" class="reef-next" data-reef-go="mission">Descubre tu misión <span aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="reef-panel reef-character" id="reef-panel-bacterius" data-reef-panel="bacterius" aria-labelledby="bacterius-title" hidden>
+          <div class="reef-character-art bacterius-art"><img src="assets/bacterius.webp" alt="BACTERIUS, pez abisal morado con luz amarilla" loading="lazy"></div>
+          <div class="reef-panel-copy"><p class="eyebrow">Un travieso habitante del arrecife</p><h3 id="bacterius-title">¡Soy BACTERIUS!</h3><p>Vivo en las profundidades del mar. Formo parte de esta aventura y te recuerdo la importancia de los buenos hábitos de cuidado dental. ¿Te animas a aprender cómo proteger tu sonrisa?</p><button type="button" class="reef-next" data-reef-go="mission">Conoce los buenos hábitos <span aria-hidden="true">→</span></button></div>
+        </article>
+        <article class="reef-panel reef-mission" id="reef-panel-mission" data-reef-panel="mission" aria-labelledby="mission-title" hidden>
+          <div class="reef-panel-copy"><p class="eyebrow">Guardianes de las Sonrisas</p><h3 id="mission-title">¡Haz brillar el arrecife!</h3><p>TIBU te invita a conocer tres hábitos para cuidar tu sonrisa y sentir más confianza al visitar al dentista. Selecciona los que te comprometes a practicar.</p><div class="reef-progress" aria-label="Progreso de la misión"><progress max="3" value="0" id="reef-progress"></progress><span id="reef-count">0 de 3</span></div><p id="reef-result" class="reef-result" role="status" aria-live="polite"></p></div>
+          <div class="reef-mission-actions">
+            <button class="mission-task" type="button" aria-pressed="false"><span class="mission-check" aria-hidden="true">✓</span><span>Cepillar mis dientes</span></button>
+            <button class="mission-task" type="button" aria-pressed="false"><span class="mission-check" aria-hidden="true">✓</span><span>Cuidar mi alimentación</span></button>
+            <button class="mission-task" type="button" aria-pressed="false"><span class="mission-check" aria-hidden="true">✓</span><span>Visitar al dentista</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="reef-cta"><p>La aventura continúa en Smile Mission.</p><a class="btn wa" data-service="una primera valoración" href="https://wa.me/526699323499?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20primera%20valoraci%C3%B3n%20en%20Smile%20Mission.">Agenda su primera visita</a></div>
+  </div>
+</section>
 <section class="wrap section faq"><div><p class="eyebrow">Para mamás y papás</p><h2>Preguntas frecuentes</h2><p>Estamos para orientarles antes de su visita.</p></div><div class="faq-items"><details><summary>¿A quiénes atiende Smile Mission?</summary><p>Atendemos exclusivamente a niños y adolescentes.</p></details><details><summary>¿Qué incluye la primera consulta?</summary><p>Valoración, diagnóstico dental y de ortopedia maxilar, plan de tratamiento, limpieza y aplicación de flúor.</p></details><details><summary>¿Puedo pedir información de un tratamiento específico?</summary><p>Sí. Elige el servicio en el catálogo y envíanos un mensaje por WhatsApp. Podemos orientarte sobre cómo agendar una valoración.</p></details><details><summary>¿Cómo agendo una cita?</summary><p>Escríbenos por WhatsApp al 669 932 3499. La cita se confirma directamente con el consultorio.</p></details></div></section>
 <section id="contacto" class="contact section"><div class="wrap contact-grid"><div><p class="eyebrow">Estamos para ayudarte</p><h2>La próxima sonrisa<br>comienza aquí.</h2><p>Selecciona el motivo de tu consulta y envíanos un mensaje. Te atenderemos directamente por WhatsApp.</p><a class="phone" href="https://wa.me/526699323499">669 932 3499</a></div><form id="booking" class="booking"><h3>Solicita tu cita</h3><label for="service">¿Qué servicio necesitas?</label><select id="service" name="service"><option value="una primera valoración">Primera valoración</option><option value="información general">Información general</option></select><label for="message">Mensaje adicional (opcional)</label><textarea id="message" rows="3" placeholder="Escribe tu consulta sin incluir datos médicos sensibles."></textarea><button class="btn" type="submit">Continuar a WhatsApp</button><p class="form-note">La cita se confirma directamente por WhatsApp. No se guardan tus datos en esta página.</p></form></div></section>
 </main>
