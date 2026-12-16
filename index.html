@@ -6,7 +6,7 @@
 <meta name="description" content="Smile Mission: atención dental para niños y adolescentes, primera valoración, limpieza dental infantil, resinas, selladores, ortopedia maxilar y más. Agenda una cita por WhatsApp.">
 <meta name="theme-color" content="#0c4677"><link rel="canonical" href="https://angel-plata-design.github.io/smile-mission/">
 <meta property="og:title" content="Smile Mission | Sonrisas que exploran grandes aventuras"><meta property="og:description" content="Descubre el Arrecife de las Sonrisas, un mundo inspirado en el mar de Mazatlán. Atención dental para niños y adolescentes. Agenda por WhatsApp."><meta property="og:type" content="website"><meta property="og:image" content="https://angel-plata-design.github.io/smile-mission/assets/hero.webp"><meta property="og:locale" content="es_MX">
-<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="styles.css?v=reef-20261216">
+<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="styles.css?v=reef-motion-1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Smile Mission","description":"Atención odontológica para niños y adolescentes, odontopediatría y ortodoncia.","url":"https://angel-plata-design.github.io/smile-mission/","telephone":"+52 669 932 3499","medicalSpecialty":"Dentistry","availableLanguage":"es","logo":"https://angel-plata-design.github.io/smile-mission/assets/logo.png"}</script>
 </head>
 <body>
@@ -65,9 +65,14 @@
       <p>En las profundidades del mar de Mazatlán existe un lugar secreto que brilla gracias a las sonrisas de los niños. Cuando sus corales comenzaron a perder su brillo, TIBU descubrió que cada nuevo hábito de cuidado dental encendía una luz y devolvía la alegría al arrecife.</p>
     </div>
     <div class="reef-explorer" id="reef-explorer">
-      <div class="reef-map-bar"><p><strong>Explora el arrecife</strong><span> Toca a los personajes o descubre tu misión.</span></p></div>
-      <div class="reef-map">
+      <div class="reef-map-bar"><p><strong>Explora el arrecife</strong><span> Toca a los personajes y encuentra los tres dientes luminosos.</span></p></div>
+      <div class="reef-map" data-lights="0">
         <img class="reef-scene" src="assets/arrecife-oficial.webp" width="2200" height="1057" alt="Ilustración original del arrecife: TIBU nada entre corales de colores junto a BACTERIUS y otros habitantes del mar." loading="lazy">
+        <div class="reef-map-effects" aria-hidden="true"><div class="reef-water-rays"></div><div class="reef-water-bubbles"></div><div class="reef-shimmers"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div></div>
+        <div class="reef-map-progress" role="status"><span class="reef-map-gems" aria-hidden="true"><i></i><i></i><i></i></span><span id="reef-map-count">0 de 3 luces</span></div>
+        <button type="button" class="reef-light light-brush" data-reef-light="0" aria-label="Encender luz de cepillar mis dientes" aria-pressed="false" title="Cepillar mis dientes"><span aria-hidden="true"></span></button>
+        <button type="button" class="reef-light light-food" data-reef-light="1" aria-label="Encender luz de cuidar mi alimentación" aria-pressed="false" title="Cuidar mi alimentación"><span aria-hidden="true"></span></button>
+        <button type="button" class="reef-light light-visit" data-reef-light="2" aria-label="Encender luz de visitar al dentista" aria-pressed="false" title="Visitar al dentista"><span aria-hidden="true"></span></button>
         <button class="reef-hotspot hotspot-tibu" type="button" data-reef-point="tibu" aria-controls="reef-panel-tibu" aria-pressed="true"><span class="hotspot-dot" aria-hidden="true"></span>TIBU</button>
         <button class="reef-hotspot hotspot-bacterius" type="button" data-reef-point="bacterius" aria-controls="reef-panel-bacterius" aria-pressed="false"><span class="hotspot-dot" aria-hidden="true"></span>BACTERIUS</button>
         <button class="reef-hotspot hotspot-mission" type="button" data-reef-point="mission" aria-controls="reef-panel-mission" aria-pressed="false"><span class="hotspot-dot" aria-hidden="true"></span>Tu misión</button>
@@ -82,7 +87,7 @@
           <div class="reef-panel-copy"><p class="eyebrow">Un travieso habitante del arrecife</p><h3 id="bacterius-title">¡Soy BACTERIUS!</h3><p>Vivo en las profundidades del mar. Formo parte de esta aventura y te recuerdo la importancia de los buenos hábitos de cuidado dental. ¿Te animas a aprender cómo proteger tu sonrisa?</p><button type="button" class="reef-next" data-reef-go="mission">Conoce los buenos hábitos <span aria-hidden="true">→</span></button></div>
         </article>
         <article class="reef-panel reef-mission" id="reef-panel-mission" data-reef-panel="mission" aria-labelledby="mission-title" hidden>
-          <div class="reef-panel-copy"><p class="eyebrow">Guardianes de las Sonrisas</p><h3 id="mission-title">¡Haz brillar el arrecife!</h3><p>TIBU te invita a conocer tres hábitos para cuidar tu sonrisa y sentir más confianza al visitar al dentista. Selecciona los que te comprometes a practicar.</p><div class="reef-progress" aria-label="Progreso de la misión"><progress max="3" value="0" id="reef-progress"></progress><span id="reef-count">0 de 3</span></div><p id="reef-result" class="reef-result" role="status" aria-live="polite"></p></div>
+          <div class="reef-panel-copy"><p class="eyebrow">Guardianes de las Sonrisas</p><h3 id="mission-title">¡Haz brillar el arrecife!</h3><p>TIBU necesita tu ayuda para iluminar el arrecife. Toca los dientes luminosos del mapa o selecciona los hábitos que quieres practicar.</p><div class="reef-progress" aria-label="Progreso de la misión"><progress max="3" value="0" id="reef-progress"></progress><span id="reef-count">0 de 3</span></div><p id="reef-result" class="reef-result" role="status" aria-live="polite"></p><button class="reef-reset" type="button" id="reef-reset" hidden>Volver a explorar</button></div>
           <div class="reef-mission-actions">
             <button class="mission-task" type="button" aria-pressed="false"><span class="mission-check" aria-hidden="true">✓</span><span>Cepillar mis dientes</span></button>
             <button class="mission-task" type="button" aria-pressed="false"><span class="mission-check" aria-hidden="true">✓</span><span>Cuidar mi alimentación</span></button>
@@ -99,5 +104,6 @@
 </main>
 <footer><div class="wrap footer-grid"><div><img src="assets/logo.png" alt="Smile Mission"><p>Odontopediatría y ortodoncia para niños y adolescentes.</p></div><div><h3>Explora</h3><a href="#consulta">Primera visita</a><a href="#servicios">Servicios</a><a href="#arrecife">Arrecife de las Sonrisas</a></div><div><h3>Contacto</h3><a href="https://wa.me/526699323499">WhatsApp: 669 932 3499</a><p>Consulta ubicación y disponibilidad por WhatsApp.</p></div></div><div class="wrap footer-bottom"><small>© Smile Mission. Todos los derechos reservados.</small><small>La información del sitio no sustituye una valoración odontológica.</small></div></footer>
 <a class="floating wa" data-service="una cita" href="https://wa.me/526699323499?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Smile%20Mission.%20%C2%BFMe%20pueden%20ayudar%20con%20la%20disponibilidad%3F" aria-label="Agendar cita por WhatsApp"><span class="chat-icon" aria-hidden="true">☎︎</span><span>WhatsApp</span></a>
-<script src="app.js?v=reef-20261216"></script>
+<button class="motion-toggle" type="button" aria-label="Pausar animaciones" aria-pressed="false" hidden><span class="motion-toggle-icon" aria-hidden="true"></span><span class="motion-toggle-label">Pausar movimiento</span></button>
+<script src="app.js?v=reef-motion-1"></script>
 </body></html>

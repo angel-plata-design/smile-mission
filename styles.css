@@ -82,3 +82,82 @@
  .reef-cta{gap:12px;margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){.reef-hotspot,.reef-progress progress::-webkit-progress-value{transition:none}.reef-hotspot:hover{scale:1}}
+
+/* Movimiento ambiental del océano — delicado, detrás del contenido */
+.motion-region{position:relative;isolation:isolate}
+.ambient-bubbles{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;color:#32bbcc;contain:paint}
+.hero .ambient-bubbles{z-index:0;color:#54cddc}
+.hero-inner{position:relative;z-index:1}
+.contact .ambient-bubbles{color:#9be8ee}
+.reef .ambient-bubbles{color:#27c4d7}
+.ambient-bubble,.reef-water-bubble{position:absolute;display:block;bottom:calc(-1 * var(--bs));left:var(--bx);width:var(--bs);height:var(--bs);border-radius:50%;border:1px solid currentColor;background:radial-gradient(circle at 29% 23%,#ffffffb0 0%,#ffffff28 15%,transparent 35%),radial-gradient(circle at 75% 80%,#b8efff2b,transparent 64%);opacity:0;animation:bubble-rise var(--bd) var(--bl) linear infinite;will-change:transform,opacity}
+.ambient-bubble{box-shadow:inset 0 0 9px #c2f2fa55}
+.ambient-bubbles:not(.motion-visible) .ambient-bubble,.reef-map-effects:not(.motion-visible) .reef-water-bubble,.reef-map-effects:not(.motion-visible) .reef-water-rays,.reef-map-effects:not(.motion-visible) .reef-shimmers i{animation-play-state:paused}
+@keyframes bubble-rise{0%{transform:translate3d(0,0,0) scale(.8);opacity:0}13%{opacity:var(--bo)}80%{opacity:calc(var(--bo)*.7)}100%{transform:translate3d(var(--sway),calc(-1 * var(--rise)),0) scale(1.13);opacity:0}}
+/* Entradas discretas al recorrer el sitio */
+.motion-reveal{transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.3,1)}
+.motion-reveal:not(.motion-shown){opacity:.75;transform:translateY(15px)}
+.motion-reveal.motion-shown{opacity:1;transform:none}
+.hero-copy{animation:hero-entrance .7s ease-out both}
+@keyframes hero-entrance{from{opacity:.6;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.service-group{transition:transform .24s ease,box-shadow .24s ease}
+@media(hover:hover){.service-group:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0b547f16}}
+/* Recorrido del arrecife: tres luces, rayos submarinos y reacción de los personajes */
+.reef-map{overflow:hidden;isolation:isolate}
+.reef-map-effects{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:paint}
+.reef-water-rays{position:absolute;inset:-22% -10% 10%;background:linear-gradient(115deg,transparent 11%,#edffff24 24%,transparent 37%,#dbffff18 48%,transparent 62%,#f6ffff2b 73%,transparent 86%);mix-blend-mode:screen;transform-origin:50% 5%;animation:water-rays 13s ease-in-out infinite alternate}
+@keyframes water-rays{0%{transform:translateX(-3%) rotate(-4deg);opacity:.45}100%{transform:translateX(5%) rotate(5deg);opacity:.9}}
+.reef-water-bubbles{position:absolute;inset:0;color:#e6fcff;overflow:hidden}
+.reef-water-bubble{border:1.5px solid #eeffffa9;box-shadow:inset 0 0 8px #fff5,0 0 4px #fff2}
+.reef-shimmers{position:absolute;inset:0;opacity:.8}
+.reef-shimmers i{position:absolute;width:12px;height:12px;background:#fffce0;left:calc(14% + var(--i)*10%);top:43%;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 39%);animation:shimmer 5s calc(var(--i)*-.67s) ease-in-out infinite}
+.reef-shimmers i:nth-child(3n+1){top:20%}.reef-shimmers i:nth-child(3n+2){top:68%}.reef-shimmers i:nth-child(3n){top:43%}
+@keyframes shimmer{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:.9;transform:scale(1.15)}}
+.reef-scene{transition:filter 1s ease}
+.reef-map[data-lights="1"] .reef-scene{filter:saturate(1.04) brightness(1.025)}
+.reef-map[data-lights="2"] .reef-scene{filter:saturate(1.09) brightness(1.05)}
+.reef-map[data-lights="3"] .reef-scene{filter:saturate(1.16) brightness(1.1)}
+.reef-map-progress{position:absolute;z-index:3;top:13px;left:13px;display:flex;align-items:center;gap:7px;background:#073d6de0;color:white;border:1px solid #ffffff80;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;box-shadow:0 4px 15px #06365d24;pointer-events:none}
+.reef-map-gems{display:flex;gap:4px}
+.reef-map-gems i{width:9px;height:9px;border:1px solid #d9ffff;border-radius:50%;background:#79a3bd;transition:background .35s,box-shadow .35s}
+.reef-map[data-lights="1"] .reef-map-gems i:nth-child(1),.reef-map[data-lights="2"] .reef-map-gems i:nth-child(-n+2),.reef-map[data-lights="3"] .reef-map-gems i{background:#fff5a3;border-color:#fff5a3;box-shadow:0 0 11px #fff0a7}
+.reef-light{position:absolute;z-index:3;transform:translate(-50%,-50%);width:55px;height:55px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center;border-radius:50%;color:white}
+.light-brush{left:9.7%;top:41.5%}
+.light-food{left:19.6%;top:90.7%}
+.light-visit{left:92%;top:31.8%}
+.reef-light span{display:block;width:38px;height:38px;border:2px solid #e6ffffa0;border-radius:50%;background:#e3fcff18;box-shadow:0 0 12px #e6ffffa0,inset 0 0 12px #a9efff50;transition:border-color .3s,box-shadow .3s,background .3s,scale .3s;animation:reef-light-pulse 2.7s ease-in-out infinite}
+.reef-light:nth-of-type(2) span{animation-delay:-.8s}.reef-light:nth-of-type(3) span{animation-delay:-1.5s}
+.reef-light:hover span,.reef-light:focus-visible span{scale:1.15;border-color:#fff}
+.reef-light[aria-pressed=true] span{background:#fff6a944;border-color:#fff5b1;box-shadow:0 0 12px 4px #fff5abdd,0 0 30px 8px #fff9b76b,inset 0 0 14px #fff4a5;animation:none}
+@keyframes reef-light-pulse{0%,100%{box-shadow:0 0 8px #d7ffff70,inset 0 0 8px #a9efff50}50%{box-shadow:0 0 19px 4px #edffffa0,inset 0 0 12px #c6faff90}}
+.reef-light[aria-pressed=true]::after{content:"";position:absolute;right:1px;top:1px;width:19px;height:19px;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);background:#fff4a7;filter:drop-shadow(0 0 4px #fff6a7);animation:light-activate .65s ease-out both}
+@keyframes light-activate{0%{transform:scale(.3) rotate(-35deg);opacity:0}70%{transform:scale(1.3) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.reef-hotspot{z-index:4}
+.hotspot-mission{left:77%;top:77%}
+.reef-hotspot:not([aria-pressed=true]) .hotspot-dot{animation:hotspot-breathe 2.7s ease-in-out infinite}
+@keyframes hotspot-breathe{50%{box-shadow:0 0 0 5px #c3e7ee80}}
+.reef-panel:not([hidden]){animation:reef-panel-in .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes reef-panel-in{from{opacity:.28;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.reef-character-art{position:relative;overflow:hidden;isolation:isolate}
+.reef-character-art::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#fff8,transparent 68%)}
+.reef-character-art img{animation:character-float 4s ease-in-out infinite;will-change:transform}
+.bacterius-art img{animation-delay:-1.2s}
+@keyframes character-float{0%,100%{transform:translateY(2px) rotate(-1.4deg)}50%{transform:translateY(-6px) rotate(1.4deg)}}
+.reef-explorer.mission-complete{box-shadow:0 15px 42px #0b5b7822,0 0 32px #6ee6d482;transition:box-shadow .7s}
+.reef-map[data-lights="3"] .reef-shimmers i{width:18px;height:18px;background:#fff6ae;animation-duration:3.4s}
+.reef-result{min-height:1.6em}
+.reef-reset{border:0;background:transparent;text-decoration:underline;color:var(--navy);font-size:.85rem;font-weight:700;cursor:pointer;padding:0}
+.reef-reset[hidden]{display:none}
+.mission-task{transition:background .25s,border-color .25s,transform .2s}.mission-task:active{transform:scale(.985)}
+.mission-task[aria-pressed=true] .mission-check{animation:mission-check-in .35s ease-out}
+@keyframes mission-check-in{0%{transform:scale(.7)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* Control de accesibilidad: pausa los efectos sin bloquear ninguna función */
+.motion-toggle{position:fixed;left:18px;bottom:19px;z-index:40;border:1px solid #c6e0e5;border-radius:999px;padding:8px 12px;background:#fffffff4;color:#245774;font-size:11px;font-weight:700;display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;box-shadow:0 3px 13px #073d6d15}
+.motion-toggle[hidden]{display:none}
+.motion-toggle-icon{display:block;width:13px;height:14px;flex-shrink:0;background:linear-gradient(90deg,currentColor 0 33%,transparent 33% 66%,currentColor 66% 100%);border-radius:1px}
+.motion-toggle[aria-pressed=true] .motion-toggle-icon{background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+body.motion-paused .ambient-bubble,body.motion-paused .reef-water-bubble,body.motion-paused .reef-water-rays,body.motion-paused .reef-shimmers i,body.motion-paused .reef-light span,body.motion-paused .reef-hotspot .hotspot-dot,body.motion-paused .reef-character-art img{animation-play-state:paused!important}
+body.motion-paused .motion-reveal{opacity:1;transform:none;transition:none}
+body.motion-paused .reef-panel,body.motion-paused .hero-copy,body.motion-paused .mission-check,body.motion-paused .reef-light[aria-pressed=true]::after{animation:none!important}
+@media(max-width:730px){.ambient-bubble:nth-child(n+6),.reef-water-bubble:nth-child(n+9){display:none}.reef-map-progress{top:8px;left:8px;font-size:9px;padding:5px 8px;gap:5px}.reef-map-gems i{width:6px;height:6px}.reef-light{width:44px;height:44px}.reef-light span{width:26px;height:26px}.reef-light[aria-pressed=true]::after{width:12px;height:12px;right:5px;top:5px}.hotspot-bacterius{left:27%;top:66%}.hotspot-tibu{left:53%;top:77%}.hotspot-mission{left:81%;top:79%}.reef-hotspot{min-height:40px}.motion-toggle{bottom:12px;left:12px;min-height:35px;padding:8px 10px;font-size:10px;gap:6px}.motion-toggle-icon{width:9px;height:12px}}
+@media(prefers-reduced-motion:reduce){.ambient-bubble,.reef-water-bubble,.reef-water-rays,.reef-shimmers i,.reef-light span,.reef-hotspot .hotspot-dot,.reef-character-art img,.reef-panel,.hero-copy,.mission-check,.reef-light[aria-pressed=true]::after{animation:none!important}.ambient-bubble,.reef-water-bubble{display:none}.motion-reveal,.motion-reveal:not(.motion-shown){opacity:1;transform:none;transition:none}.reef-scene,.reef-light span{transition:none}}
