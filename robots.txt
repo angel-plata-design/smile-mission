@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://angel-plata-design.github.io/smile-mission/sitemap.xml
