@@ -161,3 +161,80 @@ body.motion-paused .motion-reveal{opacity:1;transform:none;transition:none}
 body.motion-paused .reef-panel,body.motion-paused .hero-copy,body.motion-paused .mission-check,body.motion-paused .reef-light[aria-pressed=true]::after{animation:none!important}
 @media(max-width:730px){.ambient-bubble:nth-child(n+6),.reef-water-bubble:nth-child(n+9){display:none}.reef-map-progress{top:8px;left:8px;font-size:9px;padding:5px 8px;gap:5px}.reef-map-gems i{width:6px;height:6px}.reef-light{width:44px;height:44px}.reef-light span{width:26px;height:26px}.reef-light[aria-pressed=true]::after{width:12px;height:12px;right:5px;top:5px}.hotspot-bacterius{left:27%;top:66%}.hotspot-tibu{left:53%;top:77%}.hotspot-mission{left:81%;top:79%}.reef-hotspot{min-height:40px}.motion-toggle{bottom:12px;left:12px;min-height:35px;padding:8px 10px;font-size:10px;gap:6px}.motion-toggle-icon{width:9px;height:12px}}
 @media(prefers-reduced-motion:reduce){.ambient-bubble,.reef-water-bubble,.reef-water-rays,.reef-shimmers i,.reef-light span,.reef-hotspot .hotspot-dot,.reef-character-art img,.reef-panel,.hero-copy,.mission-check,.reef-light[aria-pressed=true]::after{animation:none!important}.ambient-bubble,.reef-water-bubble{display:none}.motion-reveal,.motion-reveal:not(.motion-shown){opacity:1;transform:none;transition:none}.reef-scene,.reef-light span{transition:none}}
+
+
+/* Arrecife inmersivo — el arte vectorial original, separado en planos animados. */
+.reef.section{padding:76px 0 64px;background:linear-gradient(180deg,#e0f9fc 0%,#c2edf5 48%,#e7faff 84%,#f6fdff 100%);overflow:hidden}
+.reef .reef-wrap{width:100%;max-width:none;margin:0}
+.reef .reef-intro{width:min(850px,calc(100% - 44px));margin:0 auto 28px}
+.reef-explorer{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;overflow:visible;background:transparent}
+.reef-map-bar{justify-content:center;padding:12px 22px;text-align:center;background:#b8ecf4;border:0}
+.reef-map{width:100%;aspect-ratio:2400/1153;background:#36b5db;overflow:hidden}
+.reef-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;aspect-ratio:auto}
+.reef-map-progress{left:clamp(14px,3vw,52px);top:clamp(12px,2vw,30px);font-size:13px;padding:9px 15px}
+.reef-map-effects{z-index:3}
+.reef-water-rays{background:linear-gradient(113deg,transparent 8%,#ddffff34 19%,transparent 28%,#c5ffff40 42%,transparent 53%,#efffff32 68%,transparent 79%)}
+.reef-water-bubble{border-width:2px;box-shadow:inset 0 0 10px #fff7,0 0 7px #fff5}
+.reef-swimmer,.reef-fish{position:absolute;z-index:2;display:block;padding:0;border:0;background:none;transform-origin:center;will-change:transform}
+.reef-swimmer{cursor:pointer;line-height:1;overflow:visible;animation:swim-tibu 7s ease-in-out infinite}
+.reef-swimmer img,.reef-fish img{display:block;width:100%;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 12px 12px #00507928);transition:filter .35s}
+.swimmer-tibu{left:35.96%;top:17.43%;width:30.875%}
+.swimmer-bacterius{left:13%;top:28.014%;width:16.917%;animation:swim-bacterius 6.1s -1.7s ease-in-out infinite}
+.reef-swimmer .swimmer-name{position:absolute;z-index:4;left:50%;bottom:-4%;transform:translate(-50%,35%);display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;min-height:44px;border:2px solid #ffffffcc;border-radius:999px;background:#fff;color:var(--deep);font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 4px 18px #06365d4d}
+.reef-swimmer[aria-pressed=true] .swimmer-name,.reef-swimmer:hover .swimmer-name{background:#0c4e7c;color:#fff;box-shadow:0 0 0 4px #ffffff65,0 4px 18px #06365d4d}
+.reef-swimmer:hover,.reef-swimmer:focus-visible{animation-play-state:paused}
+.reef-swimmer:focus-visible{outline:3px dashed #fff;outline-offset:8px;border-radius:45%}
+.swimmer-bacterius .hotspot-dot{background:#9362dd;box-shadow:0 0 0 3px #e8dcf5}
+@keyframes swim-tibu{0%,100%{transform:translate3d(-9%,2%,0) rotate(-2deg)}25%{transform:translate3d(3%,-6%,0) rotate(1.5deg)}50%{transform:translate3d(13%,0,0) rotate(3deg)}75%{transform:translate3d(0,5%,0) rotate(-1deg)}}
+@keyframes swim-bacterius{0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}33%{transform:translate3d(-7%,-11%,0) rotate(4deg)}66%{transform:translate3d(15%,6%,0) rotate(-1deg)}}
+.reef-fish{pointer-events:none;animation:fish-cruise 9s ease-in-out infinite alternate}
+.reef-fish-yellow{left:74.54%;top:56.98%;width:6.75%;animation-duration:8.2s;animation-delay:-4s}
+.reef-fish-orange{left:79.625%;top:72.59%;width:6.125%;animation-duration:9.3s;animation-delay:-1.6s}
+.reef-fish-blue{left:10.708%;top:71.726%;width:6.875%;animation-duration:7.5s;animation-delay:-2.2s;animation-direction:alternate-reverse}
+@keyframes fish-cruise{0%{transform:translate3d(-37%,8%,0) rotate(-6deg)}50%{transform:translate3d(0,-17%,0) rotate(4deg)}100%{transform:translate3d(44%,2%,0) rotate(-3deg)}}
+.reef-light{z-index:5;width:64px;height:64px}
+.reef-light span{width:clamp(36px,3.6vw,62px);height:clamp(36px,3.6vw,62px)}
+.reef-hotspot.hotspot-mission{left:72%;top:86%;z-index:5}
+.reef-map[data-lights="3"] .reef-swimmer img{filter:drop-shadow(0 0 24px #fff7bb9c)}
+.reef-explorer.mission-complete{box-shadow:none}
+.reef-discovery{background:transparent;width:min(1040px,calc(100% - 48px));margin:0 auto;min-height:0}
+.reef-panel{padding:38px 0 12px;gap:48px;grid-template-columns:minmax(170px,27%) 1fr}
+.reef-character-art{min-height:0;background:none;border-radius:0;overflow:visible}
+.reef-character-art::before{display:none}
+.reef-character-art img{max-width:260px;height:auto;max-height:200px}
+.reef-mission{grid-template-columns:1.1fr .9fr;gap:38px}
+.reef-cta{width:min(calc(100% - 40px),1040px);margin-top:26px}
+.reef-map:not(.reef-visible) .reef-swimmer,.reef-map:not(.reef-visible) .reef-fish{animation-play-state:paused}
+
+/* Un solo océano de burbujas que acompaña toda la navegación, incluidas las fotos. */
+.site-bubbles{position:fixed;inset:0;z-index:25;overflow:hidden;pointer-events:none;contain:strict;color:#32b4cf}
+.site-bubbles .ambient-bubble{border:1.7px solid #50bfd7b5;background:radial-gradient(circle at 23% 20%,#fff 0%,#ffffff80 9%,transparent 27%),radial-gradient(circle at 78% 76%,#a7e9f33b 0%,transparent 60%);box-shadow:inset 0 0 11px #c1f0f75c,0 0 3px #b4edf655}
+.site-bubbles .ambient-bubble:not(:nth-child(3n)){border-color:#70ccdea0}
+.ocean-controls{position:fixed;left:18px;bottom:19px;z-index:40;display:flex;gap:6px;align-items:center}
+.ocean-controls .motion-toggle,.sound-toggle{position:static;min-height:40px;padding:9px 12px;background:#fffffff4;color:#245774;border:1px solid #c6e0e5;border-radius:999px;font-size:11px;font-weight:700;display:flex;gap:7px;align-items:center;cursor:pointer;box-shadow:0 3px 13px #073d6d15;white-space:nowrap}
+.ocean-controls .motion-toggle[hidden]{display:none}
+.sound-toggle[aria-pressed=true]{background:#0c4e7c;color:white;border-color:#0c4e7c}
+.sound-toggle-icon{font-size:17px;line-height:1}
+body.motion-paused .reef-swimmer,body.motion-paused .reef-fish{animation-play-state:paused!important}
+@media(max-width:730px){
+ .reef.section{padding:54px 0 45px}
+ .reef-map{aspect-ratio:1.42}
+ .reef-map-bar{padding:12px 16px}
+ .reef-map-progress{left:10px;top:10px;font-size:10px;padding:7px 10px}
+ .swimmer-tibu{left:32%;top:23%;width:39%}
+ .swimmer-bacterius{left:12.7%;top:30%;width:22%}
+ .reef-swimmer .swimmer-name{font-size:10px;min-height:34px;padding:6px 9px;gap:4px;border-width:1px}
+ .reef-fish-yellow{width:9%;top:56%}.reef-fish-orange{width:8.5%;top:69%}.reef-fish-blue{width:9%;top:70%}
+ .reef-light{width:44px;height:44px}.reef-light span{width:28px;height:28px}
+ .reef-hotspot.hotspot-mission{left:70%;top:85%;min-height:39px}
+ .reef-discovery{width:calc(100% - 40px)}
+ .reef-panel,.reef-mission{grid-template-columns:1fr;gap:12px;padding:24px 0 6px}
+ .reef-character-art{display:none}
+ .reef-panel h3{font-size:2.05rem}
+ .site-bubbles .ambient-bubble:nth-child(-n+14){display:block}.site-bubbles .ambient-bubble:nth-child(n+15){display:none}
+ .ocean-controls{left:9px;bottom:12px;gap:4px}
+ .ocean-controls .motion-toggle,.sound-toggle{font-size:10px;padding:8px;min-height:36px;gap:5px}
+ .ocean-controls .motion-toggle-label{font-size:0}
+ .ocean-controls .motion-toggle-icon{width:11px;height:13px}
+}
+@media(prefers-reduced-motion:reduce){.reef-swimmer,.reef-fish{animation:none!important}.site-bubbles{display:none}}

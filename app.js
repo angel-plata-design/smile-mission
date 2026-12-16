@@ -36,31 +36,28 @@ const makeBubbles=(layer,kind,n,rise)=>{
  for(let i=0;i<n;i++){
   const b=document.createElement('i');
   b.className=kind;
-  const size=kind==='ambient-bubble'?15+(i*17)%46:8+(i*13)%26;
+  const size=kind==='ambient-bubble'?13+(i*17)%64:10+(i*13)%32;
   const x=5+(i*37)%90;
-  const duration=(kind==='ambient-bubble'?17:10)+(i*7)%11;
+  const duration=(kind==='ambient-bubble'?15:9)+(i*7)%13;
   b.style.setProperty('--bs',size+'px');
   b.style.setProperty('--bx',x+'%');
   b.style.setProperty('--bd',duration+'s');
   b.style.setProperty('--bl',(-duration*(i+1)/n)+'s');
-  b.style.setProperty('--bo',kind==='ambient-bubble'?String(.23+(i%3)*.055):String(.36+(i%4)*.1));
+  b.style.setProperty('--bo',kind==='ambient-bubble'?String(.36+(i%4)*.07):String(.36+(i%4)*.1));
   b.style.setProperty('--sway',((i%2?1:-1)*(9+(i%4)*10))+'px');
   b.style.setProperty('--rise',rise+'px');
   layer.append(b);
  }
 };
-document.querySelectorAll('main>section,footer').forEach(region=>{
- region.classList.add('motion-region');
- const layer=document.createElement('div');layer.className='ambient-bubbles';
- layer.setAttribute('aria-hidden','true');
- region.prepend(layer);
- makeBubbles(layer,'ambient-bubble',9,region.clientHeight+90);
- motionLayers.push(layer);
-});
+const globalBubbles=document.createElement('div');
+globalBubbles.className='site-bubbles motion-visible';
+globalBubbles.setAttribute('aria-hidden','true');document.body.prepend(globalBubbles);
+makeBubbles(globalBubbles,'ambient-bubble',26,window.innerHeight+100);
+motionLayers.push(globalBubbles);
 const reefEffects=document.querySelector('.reef-map-effects');
 if(reefEffects){
  const water=reefEffects.querySelector('.reef-water-bubbles');
- makeBubbles(water,'reef-water-bubble',15,reefEffects.clientHeight+50);
+ makeBubbles(water,'reef-water-bubble',25,reefEffects.clientHeight+50);
  motionLayers.push(reefEffects);
 }
 if('ResizeObserver' in window){
@@ -72,7 +69,9 @@ if('ResizeObserver' in window){
  }));
  motionLayers.forEach(layer=>resizeMotion.observe(layer));
 }
+const mapMotion=document.querySelector('.reef-map');
 if('IntersectionObserver' in window){
+ if(mapMotion)new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('reef-visible',e.isIntersecting)),{rootMargin:'150px'}).observe(mapMotion);
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('motion-visible',entry.isIntersecting)),{rootMargin:'80px 0px'});
  motionLayers.forEach(layer=>observer.observe(layer));
  if(!motionQuery.matches){
@@ -84,7 +83,7 @@ if('IntersectionObserver' in window){
    if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('motion-shown');else revealObserver.observe(el);
   });
  }
-}else motionLayers.forEach(layer=>layer.classList.add('motion-visible'));
+}else{motionLayers.forEach(layer=>layer.classList.add('motion-visible'));mapMotion?.classList.add('reef-visible');}
 /* Arrecife: los tres dientes luminosos y los hábitos comparten el mismo estado. */
 const reefExplorer=document.querySelector('#reef-explorer');
 if(reefExplorer){
@@ -118,8 +117,9 @@ if(reefExplorer){
   if(!task)return;
   task.setAttribute('aria-pressed',String(task.getAttribute('aria-pressed')!=='true'));
   syncMission();
+  if(task.getAttribute('aria-pressed')==='true'){oceanPip(600+Number(index)*140,.24);if(map.dataset.lights==='3')oceanCelebrate();}
  }
- points.forEach(point=>point.addEventListener('click',()=>showPoint(point.dataset.reefPoint)));
+ points.forEach(point=>point.addEventListener('click',()=>{showPoint(point.dataset.reefPoint);oceanPip(420,.14); }));
  reefExplorer.querySelectorAll('[data-reef-go]').forEach(button=>button.addEventListener('click',()=>{
   showPoint(button.dataset.reefGo);
   const selected=reefExplorer.querySelector('[data-reef-panel="'+button.dataset.reefGo+'"] h3');
@@ -137,3 +137,54 @@ if(reefExplorer){
  });
  syncMission();
 }
+
+
+/* Audio original sintetizado: ambiente de agua y burbujas, sin archivos externos. */
+const soundToggle=document.querySelector('.sound-toggle');
+let oceanAudio=null, oceanEnabled=false, oceanMaster=null, oceanTimer=null;
+function oceanPip(freq=540,length=.32,offset=0){
+ if(!oceanEnabled||!oceanAudio||oceanAudio.state!=='running')return;
+ const ac=oceanAudio,t=ac.currentTime+offset,o=ac.createOscillator(),g=ac.createGain();
+ o.type='sine';o.frequency.setValueAtTime(freq*.78,t);o.frequency.exponentialRampToValueAtTime(freq*1.16,t+length*.54);o.frequency.exponentialRampToValueAtTime(freq*.93,t+length);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+length);
+ o.connect(g).connect(oceanMaster);o.start(t);o.stop(t+length+.02);
+}
+function oceanCelebrate(){[660,830,990].forEach((f,i)=>oceanPip(f,.38,.12+i*.15));}
+function initializeOcean(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)throw new Error('Audio no disponible');
+ const ac=new Audio();oceanAudio=ac;oceanMaster=ac.createGain();oceanMaster.gain.value=0;oceanMaster.connect(ac.destination);
+ const length=ac.sampleRate*5,buffer=ac.createBuffer(1,length,ac.sampleRate),samples=buffer.getChannelData(0);
+ let last=0;
+ for(let i=0;i<length;i++){last=(last+Math.random()*.035-.0175)/1.018;samples[i]=last*3;}
+ const source=ac.createBufferSource();source.buffer=buffer;source.loop=true;
+ const low=ac.createBiquadFilter();low.type='lowpass';low.frequency.value=340;low.Q.value=.47;
+ const surf=ac.createGain();surf.gain.value=.38;source.connect(low).connect(surf).connect(oceanMaster);
+ const tide=ac.createOscillator();tide.type='sine';tide.frequency.value=.18;const tideGain=ac.createGain();tideGain.gain.value=.075;tide.connect(tideGain).connect(surf.gain);
+ source.start();tide.start();
+}
+function scheduleBubbles(){
+ clearTimeout(oceanTimer);
+ if(!oceanEnabled)return;
+ oceanTimer=setTimeout(()=>{oceanPip(260+Math.random()*220,.33+Math.random()*.24);scheduleBubbles();},1600+Math.random()*3500);
+}
+function updateSoundControl(){
+ if(!soundToggle)return;
+ soundToggle.setAttribute('aria-pressed',String(oceanEnabled));
+ soundToggle.setAttribute('aria-label',oceanEnabled?'Silenciar sonido del océano':'Activar sonido del océano');
+ soundToggle.querySelector('.sound-toggle-label').textContent=oceanEnabled?'Silenciar sonido':'Activar sonido';
+}
+soundToggle?.addEventListener('click',async()=>{
+ try{
+  if(!oceanAudio)initializeOcean();
+  oceanEnabled=!oceanEnabled;
+  if(oceanEnabled){await oceanAudio.resume();oceanMaster.gain.setTargetAtTime(.65,oceanAudio.currentTime,.15);scheduleBubbles();oceanPip(415,.36);}
+  else{clearTimeout(oceanTimer);oceanMaster.gain.setTargetAtTime(0,oceanAudio.currentTime,.12);}
+ }catch(error){oceanEnabled=false;clearTimeout(oceanTimer);soundToggle.title='El navegador no permite reproducir sonido en este momento';}
+ updateSoundControl();
+});
+document.addEventListener('visibilitychange',()=>{
+ if(!oceanAudio)return;
+ if(document.hidden){clearTimeout(oceanTimer);oceanAudio.suspend();}
+ else if(oceanEnabled){oceanAudio.resume();scheduleBubbles();}
+});
