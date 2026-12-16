@@ -84,12 +84,11 @@ if('IntersectionObserver' in window){
   });
  }
 }else{motionLayers.forEach(layer=>layer.classList.add('motion-visible'));mapMotion?.classList.add('reef-visible');}
-/* Arrecife: los tres dientes luminosos y los hábitos comparten el mismo estado. */
+/* Arrecife: cada diente encontrado ilumina una parte de la historia. */
 const reefExplorer=document.querySelector('#reef-explorer');
 if(reefExplorer){
  const points=[...reefExplorer.querySelectorAll('[data-reef-point]')];
  const panels=[...reefExplorer.querySelectorAll('[data-reef-panel]')];
- const tasks=[...reefExplorer.querySelectorAll('.mission-task')];
  const lights=[...reefExplorer.querySelectorAll('[data-reef-light]')];
  const map=reefExplorer.querySelector('.reef-map');
  const reset=reefExplorer.querySelector('#reef-reset');
@@ -127,89 +126,136 @@ if(reefExplorer){
   if(opener?.isConnected)opener.focus({preventScroll:true});
   opener=null;
  });
+ const foundLights=lights.map(()=>false);
  function syncMission(){
-  const count=tasks.filter(task=>task.getAttribute('aria-pressed')==='true').length;
+  const count=foundLights.filter(Boolean).length;
   lights.forEach((light,i)=>{
-   const active=tasks[i].getAttribute('aria-pressed')==='true';
+   const active=foundLights[i];
    light.setAttribute('aria-pressed',String(active));
-   light.setAttribute('aria-label',(active?'Apagar luz de ':'Encender luz de ')+tasks[i].querySelector('span:last-child').textContent.trim().toLowerCase());
+   light.setAttribute('aria-label',(active?'Apagar luz de ':'Encender luz de ')+(light.title||'el arrecife').toLowerCase());
   });
   document.querySelector('#reef-progress').value=count;
-  document.querySelector('#reef-count').textContent=count+' de 3';
-  document.querySelector('#reef-map-count').textContent=count+' de 3 luces';
+  document.querySelector('#reef-count').textContent=count+' de '+lights.length;
+  document.querySelector('#reef-map-count').textContent=count+' de '+lights.length+' luces';
   map.dataset.lights=String(count);
-  reefExplorer.classList.toggle('mission-complete',count===tasks.length);
-  document.querySelector('#reef-result').textContent=count===tasks.length?'¡Misión cumplida! El arrecife vuelve a brillar.':'';
+  reefExplorer.classList.toggle('mission-complete',count===lights.length);
+  document.querySelector('#reef-result').textContent=count===lights.length?'¡Misión cumplida! El arrecife vuelve a brillar. ¡Ya eres Guardián de las Sonrisas!':'';
   if(reset)reset.hidden=count===0;
  }
- function toggleTask(index){
-  const task=tasks[index];
-  if(!task)return;
-  task.setAttribute('aria-pressed',String(task.getAttribute('aria-pressed')!=='true'));
+ function toggleLight(index){
+  if(!lights[index])return;
+  foundLights[index]=!foundLights[index];
   syncMission();
-  if(task.getAttribute('aria-pressed')==='true'){oceanPip(600+Number(index)*140,.24);if(map.dataset.lights==='3')oceanCelebrate();}
+  if(foundLights[index]){oceanPip(600+index*140,.24);if(foundLights.every(Boolean))oceanCelebrate();}
  }
  points.forEach(point=>point.addEventListener('click',()=>{showPoint(point.dataset.reefPoint,point);oceanPip(420,.14);}));
  reefExplorer.querySelectorAll('[data-reef-go]').forEach(button=>button.addEventListener('click',()=>showPoint(button.dataset.reefGo,button)));
- tasks.forEach((task,index)=>task.addEventListener('click',()=>toggleTask(index)));
  lights.forEach(light=>light.addEventListener('click',()=>{
-  toggleTask(Number(light.dataset.reefLight));
+  toggleLight(Number(light.dataset.reefLight));
   if(map.dataset.lights==='3')showPoint('mission',light);
  }));
  reset?.addEventListener('click',()=>{
-  tasks.forEach(task=>task.setAttribute('aria-pressed','false'));
+  foundLights.fill(false);
   syncMission();closeReef();
  });
  syncMission();
 }
 
 
-/* Audio original sintetizado: ambiente de agua y burbujas, sin archivos externos. */
+/* Música original: una pequeña aventura marina, sintetizada en el navegador. */
 const soundToggle=document.querySelector('.sound-toggle');
-let oceanAudio=null, oceanEnabled=false, oceanMaster=null, oceanTimer=null;
+let oceanAudio=null,oceanEnabled=false,oceanMaster=null,oceanTimer=null,musicBus=null,musicTimer=null,nextBeat=0,musicStep=0,soundRevision=0;
 function oceanPip(freq=540,length=.32,offset=0){
  if(!oceanEnabled||!oceanAudio||oceanAudio.state!=='running')return;
  const ac=oceanAudio,t=ac.currentTime+offset,o=ac.createOscillator(),g=ac.createGain();
  o.type='sine';o.frequency.setValueAtTime(freq*.78,t);o.frequency.exponentialRampToValueAtTime(freq*1.16,t+length*.54);o.frequency.exponentialRampToValueAtTime(freq*.93,t+length);
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+length);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.060,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+length);
  o.connect(g).connect(oceanMaster);o.start(t);o.stop(t+length+.02);
 }
-function oceanCelebrate(){[660,830,990].forEach((f,i)=>oceanPip(f,.38,.12+i*.15));}
+function oceanCelebrate(){[660,830,990,1320].forEach((f,i)=>oceanPip(f,.38,.10+i*.13));}
 function initializeOcean(){
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio)throw new Error('Audio no disponible');
  const ac=new Audio();oceanAudio=ac;oceanMaster=ac.createGain();oceanMaster.gain.value=0;oceanMaster.connect(ac.destination);
+ musicBus=ac.createGain();musicBus.gain.value=.95;musicBus.connect(oceanMaster);
  const length=ac.sampleRate*5,buffer=ac.createBuffer(1,length,ac.sampleRate),samples=buffer.getChannelData(0);
  let last=0;
  for(let i=0;i<length;i++){last=(last+Math.random()*.035-.0175)/1.018;samples[i]=last*3;}
  const source=ac.createBufferSource();source.buffer=buffer;source.loop=true;
  const low=ac.createBiquadFilter();low.type='lowpass';low.frequency.value=340;low.Q.value=.47;
- const surf=ac.createGain();surf.gain.value=.38;source.connect(low).connect(surf).connect(oceanMaster);
- const tide=ac.createOscillator();tide.type='sine';tide.frequency.value=.18;const tideGain=ac.createGain();tideGain.gain.value=.075;tide.connect(tideGain).connect(surf.gain);
+ const surf=ac.createGain();surf.gain.value=.082;source.connect(low).connect(surf).connect(oceanMaster);
+ const tide=ac.createOscillator();tide.type='sine';tide.frequency.value=.18;const tideGain=ac.createGain();tideGain.gain.value=.025;tide.connect(tideGain).connect(surf.gain);
  source.start();tide.start();
+}
+// Melodía original, ocho compases: celesta, bajo pulsado y pequeños acentos.
+const beatLength=60/108;
+const oceanSong=[
+ {bass:48,chord:[60,64,67],notes:[[0,76,.72],[.75,79,.32],[1.5,81,.42],[2,79,.65],[3,76,.35],[3.5,74,.45]]},
+ {bass:45,chord:[57,60,64],notes:[[0,72,.85],[1,76,.45],[1.5,79,.5],[2.5,81,.44],[3,79,.7]]},
+ {bass:41,chord:[57,60,65],notes:[[0,77,.64],[.75,76,.35],[1.5,74,.45],[2,72,.65],[3,74,.4],[3.5,76,.45]]},
+ {bass:43,chord:[55,59,62],notes:[[0,79,.62],[.75,74,.42],[1.5,71,.3],[2,74,.45],[3,79,.85]]},
+ {bass:48,chord:[60,64,67],notes:[[0,76,.45],[.5,79,.36],[1,84,.7],[2,81,.5],[2.75,79,.4],[3.5,76,.45]]},
+ {bass:50,chord:[57,62,65],notes:[[0,74,.7],[1,77,.4],[1.5,81,.5],[2.5,77,.45],[3,74,.7]]},
+ {bass:43,chord:[55,59,62],notes:[[0,79,.45],[.5,81,.4],[1,79,.55],[2,74,.45],[2.5,77,.4],[3.5,79,.42]]},
+ {bass:48,chord:[60,64,67],notes:[[0,76,.5],[.75,74,.38],[1.5,72,.8],[2.75,76,.32],[3.25,72,.65]]}
+];
+function pluck(note,at,dur,volume,kind='bell'){
+ const ac=oceanAudio;
+ if(!ac||!musicBus)return;
+ const freq=440*Math.pow(2,(note-69)/12);
+ const envelope=ac.createGain(),tone=ac.createOscillator();
+ tone.type=kind==='bass'?'triangle':'sine';tone.frequency.value=freq;
+ envelope.gain.setValueAtTime(.0001,at);
+ envelope.gain.exponentialRampToValueAtTime(volume,at+.012);
+ envelope.gain.exponentialRampToValueAtTime(.0001,at+dur);
+ tone.connect(envelope).connect(musicBus);tone.start(at);tone.stop(at+dur+.018);
+ if(kind==='bell'){
+  const harmonic=ac.createOscillator(),glint=ac.createGain();harmonic.type='sine';harmonic.frequency.value=freq*2.01;
+  glint.gain.setValueAtTime(volume*.18,at);glint.gain.exponentialRampToValueAtTime(.0001,at+Math.min(dur,.16));
+  harmonic.connect(glint).connect(musicBus);harmonic.start(at);harmonic.stop(at+Math.min(dur,.16)+.015);
+ }
+}
+function musicTick(){
+ if(!oceanEnabled||!oceanAudio||oceanAudio.state!=='running')return;
+ const now=oceanAudio.currentTime;
+ if(nextBeat<now-.30)nextBeat=now+.06;
+ while(nextBeat<now+.20){
+  const bar=oceanSong[Math.floor(musicStep/16)%oceanSong.length],beat=(musicStep%16)/4;
+  for(const [when,note,dur] of bar.notes)if(when===beat)pluck(note,nextBeat,beatLength*dur+.06,.096);
+  if(beat===0||beat===2)pluck(bar.bass+(beat===2?7:0),nextBeat,beatLength*.67,.054,'bass');
+  if(beat===1||beat===3)bar.chord.forEach((note,i)=>pluck(note,nextBeat+i*.023,beatLength*.46,.026,'bell'));
+  musicStep=(musicStep+1)%(oceanSong.length*16);nextBeat+=beatLength/4;
+ }
+}
+function startMusic(){
+ clearInterval(musicTimer);
+ nextBeat=oceanAudio.currentTime+.06;
+ musicTick();musicTimer=setInterval(musicTick,55);
 }
 function scheduleBubbles(){
  clearTimeout(oceanTimer);
  if(!oceanEnabled)return;
- oceanTimer=setTimeout(()=>{oceanPip(260+Math.random()*220,.33+Math.random()*.24);scheduleBubbles();},1600+Math.random()*3500);
+ oceanTimer=setTimeout(()=>{oceanPip(300+Math.random()*220,.28+Math.random()*.18);scheduleBubbles();},2300+Math.random()*4200);
 }
+function stopAudioTimers(){clearTimeout(oceanTimer);clearInterval(musicTimer);oceanTimer=null;musicTimer=null;}
 function updateSoundControl(){
  if(!soundToggle)return;
  soundToggle.setAttribute('aria-pressed',String(oceanEnabled));
- soundToggle.setAttribute('aria-label',oceanEnabled?'Silenciar sonido del océano':'Activar sonido del océano');
- soundToggle.querySelector('.sound-toggle-label').textContent=oceanEnabled?'Silenciar sonido':'Activar sonido';
+ soundToggle.setAttribute('aria-label',oceanEnabled?'Silenciar música del océano':'Activar música del océano');
+ soundToggle.querySelector('.sound-toggle-label').textContent=oceanEnabled?'Silenciar música':'Activar música';
 }
 soundToggle?.addEventListener('click',async()=>{
+ const revision=++soundRevision;
  try{
   if(!oceanAudio)initializeOcean();
-  oceanEnabled=!oceanEnabled;
-  if(oceanEnabled){await oceanAudio.resume();oceanMaster.gain.setTargetAtTime(.65,oceanAudio.currentTime,.15);scheduleBubbles();oceanPip(415,.36);}
-  else{clearTimeout(oceanTimer);oceanMaster.gain.setTargetAtTime(0,oceanAudio.currentTime,.12);}
- }catch(error){oceanEnabled=false;clearTimeout(oceanTimer);soundToggle.title='El navegador no permite reproducir sonido en este momento';}
+  oceanEnabled=!oceanEnabled;updateSoundControl();
+  if(oceanEnabled){await oceanAudio.resume();if(revision!==soundRevision||!oceanEnabled)return;oceanMaster.gain.setTargetAtTime(.72,oceanAudio.currentTime,.12);startMusic();scheduleBubbles();}
+  else{stopAudioTimers();oceanMaster.gain.setTargetAtTime(0,oceanAudio.currentTime,.10);}
+ }catch(error){if(revision===soundRevision){oceanEnabled=false;stopAudioTimers();soundToggle.title='El navegador no permite reproducir sonido en este momento';}}
  updateSoundControl();
 });
-document.addEventListener('visibilitychange',()=>{
+document.addEventListener('visibilitychange',async()=>{
  if(!oceanAudio)return;
- if(document.hidden){clearTimeout(oceanTimer);oceanAudio.suspend();}
- else if(oceanEnabled){oceanAudio.resume();scheduleBubbles();}
+ if(document.hidden){stopAudioTimers();try{await oceanAudio.suspend();}catch{}}
+ else if(oceanEnabled){try{await oceanAudio.resume();if(oceanEnabled){startMusic();scheduleBubbles();}}catch{}}
 });

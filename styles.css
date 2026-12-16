@@ -282,3 +282,19 @@ body.motion-paused .reef-swimmer,body.motion-paused .reef-fish{animation-play-st
 }
 @media(prefers-reduced-motion:reduce){.reef-dialog[open]{animation:none}}
 body.motion-paused .reef-dialog[open]{animation:none}
+
+
+/* La misión se cuenta como una historia; las luces se encuentran en el paisaje. */
+.reef-dialog .reef-mission{gap:0;padding-bottom:16px}
+.reef-dialog .reef-mission-story{max-width:650px}
+.reef-dialog .reef-mission-story p{font-size:1rem;line-height:1.6;margin:0 0 13px}
+.reef-dialog .reef-mission-story strong{color:var(--navy)}
+.reef-mission-invite{margin-top:20px;background:#e2f6fa;border:1px solid #c4e8ee;border-radius:17px;padding:15px 19px}
+.reef-dialog .reef-mission-invite>p:first-child{color:var(--navy);font-weight:700;margin:0 0 10px;font-size:.94rem}
+.reef-dialog .reef-mission-invite .reef-result{margin:10px 0 0}
+.reef-mission-invite .reef-reset{margin-top:9px}
+@media(max-width:730px){
+ .reef-dialog .reef-mission-story p{font-size:.88rem;line-height:1.53;margin-bottom:10px}
+ .reef-mission-invite{margin-top:14px;padding:12px 14px}
+ .reef-dialog .reef-mission-invite>p:first-child{font-size:.86rem}
+}
