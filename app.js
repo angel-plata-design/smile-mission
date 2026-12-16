@@ -93,16 +93,46 @@ if(reefExplorer){
  const lights=[...reefExplorer.querySelectorAll('[data-reef-light]')];
  const map=reefExplorer.querySelector('.reef-map');
  const reset=reefExplorer.querySelector('#reef-reset');
- const showPoint=id=>{
-  points.forEach(point=>point.setAttribute('aria-pressed',String(point.dataset.reefPoint===id)));
-  panels.forEach(panel=>panel.hidden=panel.dataset.reefPanel!==id);
+ const dialog=reefExplorer.querySelector('#reef-dialog');
+ const closeButton=dialog.querySelector('.reef-dialog-close');
+ let opener=null;
+ const showPoint=(id,source)=>{
+  const panel=panels.find(p=>p.dataset.reefPanel===id);
+  if(!panel)return;
+  if(!dialog.open)opener=source||document.activeElement;
+  points.forEach(point=>point.setAttribute('aria-expanded',String(point.dataset.reefPoint===id)));
+  panels.forEach(p=>p.hidden=p!==panel);
+  dialog.setAttribute('aria-labelledby',panel.querySelector('h3').id);
+  if(!dialog.open){
+   dialog.showModal();
+   document.body.classList.add('reef-dialog-open');
+   closeButton.focus({preventScroll:true});
+  }else{
+   const heading=panel.querySelector('h3');
+   heading.tabIndex=-1;heading.focus({preventScroll:true});
+  }
  };
+ function closeReef(){if(dialog.open)dialog.close();}
+ closeButton.addEventListener('click',closeReef);
+ dialog.querySelector('.reef-dialog-return').addEventListener('click',closeReef);
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return;
+  const rect=dialog.getBoundingClientRect();
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)closeReef();
+ });
+ dialog.addEventListener('close',()=>{
+  document.body.classList.remove('reef-dialog-open');
+  points.forEach(point=>point.setAttribute('aria-expanded','false'));
+  panels.forEach(panel=>panel.hidden=true);
+  if(opener?.isConnected)opener.focus({preventScroll:true});
+  opener=null;
+ });
  function syncMission(){
   const count=tasks.filter(task=>task.getAttribute('aria-pressed')==='true').length;
   lights.forEach((light,i)=>{
    const active=tasks[i].getAttribute('aria-pressed')==='true';
    light.setAttribute('aria-pressed',String(active));
-   light.setAttribute('aria-label',(active?'Apagar luz de ':'Encender luz de ')+tasks[i].innerText.replace('✓','').trim().toLowerCase());
+   light.setAttribute('aria-label',(active?'Apagar luz de ':'Encender luz de ')+tasks[i].querySelector('span:last-child').textContent.trim().toLowerCase());
   });
   document.querySelector('#reef-progress').value=count;
   document.querySelector('#reef-count').textContent=count+' de 3';
@@ -119,21 +149,16 @@ if(reefExplorer){
   syncMission();
   if(task.getAttribute('aria-pressed')==='true'){oceanPip(600+Number(index)*140,.24);if(map.dataset.lights==='3')oceanCelebrate();}
  }
- points.forEach(point=>point.addEventListener('click',()=>{showPoint(point.dataset.reefPoint);oceanPip(420,.14); }));
- reefExplorer.querySelectorAll('[data-reef-go]').forEach(button=>button.addEventListener('click',()=>{
-  showPoint(button.dataset.reefGo);
-  const selected=reefExplorer.querySelector('[data-reef-panel="'+button.dataset.reefGo+'"] h3');
-  if(selected){selected.tabIndex=-1;selected.focus({preventScroll:true});}
- }));
+ points.forEach(point=>point.addEventListener('click',()=>{showPoint(point.dataset.reefPoint,point);oceanPip(420,.14);}));
+ reefExplorer.querySelectorAll('[data-reef-go]').forEach(button=>button.addEventListener('click',()=>showPoint(button.dataset.reefGo,button)));
  tasks.forEach((task,index)=>task.addEventListener('click',()=>toggleTask(index)));
  lights.forEach(light=>light.addEventListener('click',()=>{
-  showPoint('mission');toggleTask(Number(light.dataset.reefLight));
+  toggleTask(Number(light.dataset.reefLight));
+  if(map.dataset.lights==='3')showPoint('mission',light);
  }));
  reset?.addEventListener('click',()=>{
   tasks.forEach(task=>task.setAttribute('aria-pressed','false'));
-  syncMission();showPoint('tibu');
-  points.find(point=>point.dataset.reefPoint==='tibu')?.focus({preventScroll:true});
-  map.scrollIntoView({block:'center',behavior:motionPaused?'instant':'smooth'});
+  syncMission();closeReef();
  });
  syncMission();
 }

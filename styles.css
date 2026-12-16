@@ -238,3 +238,47 @@ body.motion-paused .reef-swimmer,body.motion-paused .reef-fish{animation-play-st
  .ocean-controls .motion-toggle-icon{width:11px;height:13px}
 }
 @media(prefers-reduced-motion:reduce){.reef-swimmer,.reef-fish{animation:none!important}.site-bubbles{display:none}}
+
+
+/* Descubrimientos del arrecife en ventanas accesibles, sin ocupar el escenario. */
+.reef-dialog-open{overflow:hidden}
+.reef-discovery.reef-dialog:not([open]){display:none}
+.reef-discovery.reef-dialog[open]{display:block;position:fixed;inset:0;width:min(810px,calc(100% - 42px));max-height:min(88vh,780px);max-height:min(88dvh,780px);margin:auto;padding:0;border:1px solid #a8e2eb;border-radius:30px;background:linear-gradient(145deg,#fff 44%,#e9fbfd 100%);box-shadow:0 20px 90px #052f5c70;color:var(--ink);overflow:auto;overscroll-behavior:contain;animation:reef-dialog-in .28s cubic-bezier(.2,.8,.2,1) both}
+.reef-dialog::backdrop{background:#082e4ec2;backdrop-filter:blur(3px)}
+@keyframes reef-dialog-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.reef-dialog-close{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:43px;height:43px;display:grid;place-items:center;border-radius:50%;border:1px solid #d4eaf0;background:#fff;color:var(--navy);font-size:31px;font-weight:400;line-height:1;cursor:pointer;z-index:5;padding:0;box-shadow:0 3px 11px #123e6010}
+.reef-dialog-close:hover{background:#dff7fc;color:#063b66}
+.reef-dialog .reef-panel{clear:none;padding:46px 38px 22px;gap:30px;align-items:center;grid-template-columns:minmax(160px,35%) 1fr;animation:none}
+.reef-dialog .reef-panel[hidden]{display:none}
+.reef-dialog .reef-character-art{display:flex;align-items:center;justify-content:center;padding:0;background:transparent}
+.reef-dialog .reef-character-art img{width:100%;max-width:245px;height:auto;max-height:245px;object-fit:contain}
+.reef-dialog .reef-panel h3{font-size:clamp(2.05rem,3.4vw,3.05rem);margin:0 0 12px}
+.reef-dialog .reef-panel-copy p:not(.eyebrow){margin:12px 0 19px}
+.reef-dialog .reef-mission{grid-template-columns:1fr;gap:16px;padding:45px 42px 14px}
+.reef-dialog .reef-mission .reef-panel-copy{padding-right:12px}
+.reef-dialog .reef-mission-actions{gap:9px}
+.reef-dialog .mission-task{min-height:51px;background:#f6fcfd}
+.reef-dialog .mission-task[aria-pressed=true]{background:#dff7f5}
+.reef-dialog .reef-result:empty{display:none}
+.reef-dialog-footer{clear:both;display:flex;justify-content:center;padding:10px 30px 24px}
+.reef-dialog-return{border:1px solid #87cbd9;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:13px;padding:10px 20px;cursor:pointer;min-height:43px}
+.reef-dialog-return:hover{background:#e0f6fa}
+.reef-swimmer[aria-expanded=true] .swimmer-name,.reef-hotspot[aria-expanded=true]{background:#0c4e7c;color:#fff;box-shadow:0 0 0 4px #ffffff65,0 4px 18px #06365d4d}
+@media(max-width:730px){
+ .reef-discovery.reef-dialog[open]{width:calc(100% - 26px);max-height:calc(100dvh - 30px);border-radius:23px}
+ .reef-dialog-close{width:40px;height:40px;margin:10px 10px 0 0;top:10px;font-size:28px}
+ .reef-dialog .reef-panel,.reef-dialog .reef-mission{grid-template-columns:1fr;gap:13px;padding:22px 22px 12px}
+ .reef-dialog .reef-character-art{display:flex;min-height:0;max-height:140px;margin:0 auto;width:56%}
+ .reef-dialog .reef-character-art img{max-height:140px;width:auto;max-width:100%}
+ .reef-dialog .reef-panel h3{font-size:2rem;padding-right:8px}
+ .reef-dialog .reef-panel-copy p:not(.eyebrow){font-size:.91rem;margin:10px 0 14px}
+ .reef-dialog .reef-panel-copy .eyebrow{font-size:11px;margin-bottom:5px}
+ .reef-dialog .reef-mission{padding-top:44px}
+ .reef-dialog .reef-mission .reef-panel-copy{padding-right:0}
+ .reef-dialog .reef-mission-actions{gap:8px}
+ .reef-dialog .mission-task{min-height:48px;font-size:13px;padding:9px 12px}
+ .reef-dialog-footer{padding:10px 20px 18px}
+ .reef-dialog-return{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.reef-dialog[open]{animation:none}}
+body.motion-paused .reef-dialog[open]{animation:none}
